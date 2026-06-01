@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Lionel Messi — The GOAT</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lato:wght@300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --blue: #003087;
+      --blue-dark: #001a5e;
+      --white: #f5f5f0;
+      --grey: #b0a898;
+      --dark: #0a0a0a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--dark);
+      color: var(--white);
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--grey);
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 8rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 70% 50%, rgba(0,48,135,0.4) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-number {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 30vw;
+      color: rgba(255,255,255,0.03);
+      line-height: 1;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 2; }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.4rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(4rem, 8vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .hero-name span { color: var(--gold); }
+
+    .hero-subtitle {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: var(--grey);
+      font-weight: 300;
+      letter-spacing: 1px;
+      max-width: 420px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      margin-top: 2.5rem;
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-weight: 700;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-image-side {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      height: 80vh;
+    }
+
+    .hero-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(to top, var(--blue-dark) 0%, transparent 60%),
+        linear-gradient(135deg, #001a5e 0%, #003087 50%, #0041b0 100%);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      padding-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-img-placeholder::before {
+      content: '🐐';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 8rem;
+      opacity: 0.15;
+    }
+
+    .jersey-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10rem;
+      color: rgba(255,255,255,0.08);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+    }
+
+    .hero-img-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 6px;
+      color: rgba(201,168,76,0.7);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .stat-item {
+      padding: 2.5rem 2rem;
+      text-align: center;
+      border-right: 1px solid rgba(201,168,76,0.1);
+      transition: background 0.3s;
+    }
+
+    .stat-item:last-child { border-right: none; }
+    .stat-item:hover { background: rgba(201,168,76,0.05); }
+
+    .stat-number {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .stat-label {
+      margin-top: 0.5rem;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 6rem 4rem; }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(201,168,76,0.5), transparent);
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 4px;
+      color: var(--white);
+    }
+
+    .section-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 2px;
+    }
+
+    /* ── ABOUT ── */
+    .about { background: rgba(0,26,94,0.1); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-text p {
+      font-size: 1rem;
+      color: var(--grey);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-text p strong { color: var(--white); font-weight: 700; }
+
+    .about-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .detail-card {
+      padding: 1.5rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      background: rgba(201,168,76,0.03);
+      transition: border-color 0.3s;
+    }
+
+    .detail-card:hover { border-color: rgba(201,168,76,0.4); }
+
+    .detail-label {
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+      color: var(--white);
+    }
+
+    /* ── TROPHIES ── */
+    .trophies-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .trophy-card {
+      padding: 2rem 1.5rem;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.02);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .trophy-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--gold);
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s;
+    }
+
+    .trophy-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.3); }
+    .trophy-card:hover::before { transform: scaleY(1); }
+
+    .trophy-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .trophy-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: 2px;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .trophy-count {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .trophy-desc {
+      margin-top: 0.8rem;
+      font-size: 0.85rem;
+      color: var(--grey);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* ── CAREER TIMELINE ── */
+    .career { background: rgba(0,26,94,0.08); }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 3rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -5px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+
+    .timeline-year {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-club {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      color: var(--white);
+    }
+
+    .timeline-desc {
+      margin-top: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--grey);
+      max-width: 600px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ── QUOTE ── */
+    .quote-section {
+      text-align: center;
+      padding: 6rem 10rem;
+      background:
+        radial-gradient(ellipse at center, rgba(0,48,135,0.3) 0%, transparent 70%);
+      border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .quote-mark {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 8rem;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 0.5;
+      display: block;
+      margin-bottom: 1rem;
+    }
+
+    .quote-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      letter-spacing: 2px;
+      color: var(--white);
+      line-height: 1.3;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .quote-author {
+      margin-top: 2rem;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--gold);
+    }
+
+    .footer-text {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--grey);
+      text-transform: uppercase;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 2rem; }
+      .nav-links { gap: 1.5rem; }
+      .hero { grid-template-columns: 1fr; padding: 7rem 2rem 3rem; }
+      .hero-image-side { height: 40vh; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 4rem 2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .trophies-grid { grid-template-columns: 1fr 1fr; }
+      .quote-section { padding: 4rem 2rem; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+
+    @media (max-width: 560px) {
+      .trophies-grid { grid-template-columns: 1fr; }
+      .about-details { grid-template-columns: 1fr; }
+      .stats-bar { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="nav-logo">MESSI</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#trophies">Trophies</a></li>
+      <li><a href="#career">Career</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <div class="hero-tag">The Greatest of All Time</div>
+      <h1 class="hero-name">
+        LIONEL<br><span>MESSI</span>
+      </h1>
+      <p class="hero-subtitle">
+        From the streets of Rosario to the summit of world football —
+        a story of genius, resilience, and an unmatched legacy.
+      </p>
+      <a href="#about" class="hero-cta">Explore the Legend</a>
+    </div>
+
+    <div class="hero-image-side">
+      <div class="hero-img-placeholder">
+        <div class="jersey-number">10</div>
+        <span class="hero-img-label">La Pulga Atómica</span>
+      </div>
+    </div>
+
+    <div class="hero-number">10</div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">700+</div>
+      <div class="stat-label">Career Goals</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Ballon d'Or</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">45</div>
+      <div class="stat-label">Major Trophies</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">1</div>
+      <div class="stat-label">World Cup Title</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">About the Legend</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          <strong>Lionel Andrés Messi</strong> was born on June 24, 1987, in Rosario, Argentina.
+          Diagnosed with a growth hormone deficiency at age 10, FC Barcelona saw his potential
+          and agreed to fund his treatment — a decision that changed football forever.
+        </p>
+        <p>
+          Spending 21 years at Barcelona, Messi became the club's all-time top scorer and
+          the most decorated player in the history of the sport. His dribbling ability,
+          vision, and left foot are widely considered supernatural.
+        </p>
+        <p>
+          In 2021, he completed his <strong>dream</strong> — lifting the Copa América with Argentina,
+          and in 2022, he captained Argentina to World Cup glory in Qatar, cementing his status
+          as the undisputed greatest footballer to ever live.
+        </p>
+      </div>
+
+      <div class="about-details">
+        <div class="detail-card">
+          <div class="detail-label">Full Name</div>
+          <div class="detail-value">Lionel Andrés Messi</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Date of Birth</div>
+          <div class="detail-value">24 June 1987</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Nationality</div>
+          <div class="detail-value">Argentine</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Position</div>
+          <div class="detail-value">Forward / No. 10</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Height</div>
+          <div class="detail-value">1.70 m (5 ft 7 in)</div>
+        </div>
+        <div class="detail-card">
+          <div class="detail-label">Current Club</div>
+          <div class="detail-value">Inter Miami CF</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TROPHIES -->
+  <section id="trophies">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Honours & Awards</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="trophies-grid">
+      <div class="trophy-card">
+        <div class="trophy-icon">🏆</div>
+        <div class="trophy-title">FIFA World Cup</div>
+        <div class="trophy-count">1× Winner — 2022</div>
+        <p class="trophy-desc">Led Argentina to their third World Cup title in Qatar, winning the Golden Ball as the tournament's best player.</p>
+      </div>
+      <div class="trophy-card">
+        <div class="trophy-icon">🥇</div>
+        <div class="trophy-title">Ballon d'Or</div>
+        <div class="trophy-count">8× Winner</div>
+        <p class="trophy-desc">A record eight Ballon d'Or awards — more than any other player in the history of football.</p>
+      </div>
+      <div class="trophy-card">
+        <div class="trophy-icon">🏅</div>
+        <div class="trophy-title">UEFA Champions League</div>
+        <div class="trophy-count">4× Winner</div>
+        <p class="trophy-desc">Four Champions League titles with FC Barcelona, including the iconic treble seasons of 2009 and 2015.</p>
+      </div>
+      <div class="trophy-card">
+        <div class="trophy-icon">⭐</div>
+        <div class="trophy-title">La Liga</div>
+        <div class="trophy-count">10× Winner</div>
+        <p class="trophy-desc">Ten Spanish league titles with FC Barcelona, finishing as top scorer in the majority of those seasons.</p>
+      </div>
+      <div class="trophy-card">
+        <div class="trophy-icon">🌎</div>
+        <div class="trophy-title">Copa América</div>
+        <div class="trophy-count">1× Winner — 2021</div>
+        <p class="trophy-desc">Ended Argentina's 28-year major trophy drought, winning the Copa América on Brazilian soil.</p>
+      </div>
+      <div class="trophy-card">
+        <div class="trophy-icon">👟</div>
+        <div class="trophy-title">Golden Boot</div>
+        <div class="trophy-count">6× European Winner</div>
+        <p class="trophy-desc">Six European Golden Boots — the most in history — for being the top scorer across all European leagues.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAREER TIMELINE -->
+  <section class="career" id="career">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Career Timeline</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">2004 – 2021</div>
+        <div class="timeline-club">FC Barcelona</div>
+        <p class="timeline-desc">Made his debut at 17 and went on to become Barcelona's greatest ever player. Scored 672 goals in 778 appearances, winning 35 trophies including 4 Champions Leagues and 10 La Liga titles.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2021 – 2023</div>
+        <div class="timeline-club">Paris Saint-Germain</div>
+        <p class="timeline-desc">Joined PSG following Barcelona's financial collapse. Alongside Neymar and Mbappé, he won two Ligue 1 titles before departing for MLS.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2023 – Present</div>
+        <div class="timeline-club">Inter Miami CF</div>
+        <p class="timeline-desc">Brought his magic to Major League Soccer, instantly transforming Inter Miami and inspiring a new generation of American football fans.</p>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2005 – Present</div>
+        <div class="timeline-club">Argentina National Team</div>
+        <p class="timeline-desc">Argentina's all-time top scorer with 100+ international goals. Won the 2021 Copa América, 2022 FIFA World Cup, and the 2022 Finalissima. The ultimate chapter of his story.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <div class="quote-section">
+    <span class="quote-mark">"</span>
+    <p class="quote-text">You have to fight to reach your dream. You have to sacrifice and work hard for it.</p>
+    <p class="quote-author">— Lionel Messi</p>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">MESSI · 10</div>
+    <div class="footer-text">The Greatest of All Time · Est. 1987</div>
+    <div class="footer-text">Rosario, Argentina 🇦🇷</div>
+  </footer>
+
+</body>
+</html>
